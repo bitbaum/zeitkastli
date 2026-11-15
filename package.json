@@ -21,6 +21,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@bitbaum/chatkit": "^0.44.0",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.4",
     "leaflet": "^1.9.4",
