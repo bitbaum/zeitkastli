@@ -12,8 +12,6 @@ on:
   # workflows. The sweep dispatches this explicitly afterwards to verify the
   # merge on main; without this trigger that re-arm silently fails.
   workflow_dispatch: {}
-  push:
-    branches: [main]
   pull_request:
 
 concurrency:
