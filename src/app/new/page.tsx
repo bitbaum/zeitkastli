@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { DictationField } from "@bitbaum/chatkit/react";
 import { useActionState, useState } from "react";
 import { createCapsule } from "@/app/actions";
 import type { Coordinates } from "@/lib/coordinates";
@@ -18,6 +19,8 @@ const MapPicker = dynamic(() => import("@/components/MapPicker"), {
 
 export default function NewCapsulePage() {
   const [coords, setCoords] = useState<Coordinates | null>(null);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
   const [state, formAction, isPending] = useActionState(createCapsule, {});
 
   return (
@@ -30,31 +33,26 @@ export default function NewCapsulePage() {
       </div>
 
       <form action={formAction} className="flex flex-col gap-5">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-sm font-medium">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            required
-            placeholder="Backyard cache box"
-            className="rounded-[var(--radius-token)] border border-border bg-card px-3 py-2 text-sm outline-none focus:border-primary"
-          />
-        </div>
+        <DictationField
+          id="name"
+          name="name"
+          label="Name"
+          multiline={false}
+          required
+          placeholder="Backyard cache box"
+          value={name}
+          onValueChange={setName}
+        />
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="description" className="text-sm font-medium">
-            Description
-          </label>
-          <textarea
-            id="description"
-            name="description"
-            rows={3}
-            placeholder="What's stored here, and any notes on finding it"
-            className="rounded-[var(--radius-token)] border border-border bg-card px-3 py-2 text-sm outline-none focus:border-primary"
-          />
-        </div>
+        <DictationField
+          id="description"
+          name="description"
+          label="Description"
+          rows={3}
+          placeholder="What's stored here, and any notes on finding it"
+          value={description}
+          onValueChange={setDescription}
+        />
 
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium">Location</span>
