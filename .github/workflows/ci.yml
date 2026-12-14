@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   ci:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
 
     # `next build` needs a real database. The home page reads DATABASE_URL at
