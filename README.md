@@ -1,6 +1,6 @@
 # Zeitkastli
 
-A weatherproof capsule and a web app that remembers where you put it.
+A time capsule you bury yourself, and a web app that remembers where you put it.
 
 Zeitkastli is a time capsule you can actually find again. Put something in the
 box — a letter to your kids, a photo, a keepsake, the thing you want someone to
@@ -71,4 +71,4 @@ not use it for anything you would not want an administrator or a court to read.
 
 ## Need help?
 
-Open this project in FleetCrown's Control panel to dispatch AI agents at it.
+Open this project in Loki to dispatch AI agents at it.
